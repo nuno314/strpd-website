@@ -23,14 +23,18 @@ export async function GET() {
     await db.execute(sql`select 1`);
     payload.db = "ok";
   } catch (error) {
-    payload.db = error instanceof Error ? error.message : "error";
+    const message = error instanceof Error ? error.message : "error";
+    const cause = error instanceof Error && error.cause instanceof Error ? error.cause.message : "";
+    payload.db = cause ? `${message} (${cause})` : message;
   }
 
   try {
     await db.select({ id: user.id }).from(user).limit(1);
     payload.userTable = "ok";
   } catch (error) {
-    payload.userTable = error instanceof Error ? error.message : "error";
+    const message = error instanceof Error ? error.message : "error";
+    const cause = error instanceof Error && error.cause instanceof Error ? error.cause.message : "";
+    payload.userTable = cause ? `${message} (${cause})` : message;
   }
 
   return NextResponse.json(payload);

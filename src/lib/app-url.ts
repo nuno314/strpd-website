@@ -2,6 +2,17 @@ function isLocalhost(url: string) {
   return /localhost|127\.0\.0\.1/i.test(url);
 }
 
+function isUsableOrigin(origin: string) {
+  try {
+    const host = new URL(origin).hostname;
+    if (!host || host.length > 64) return false;
+    if (host.startsWith("xn--")) return false;
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function toHttpOrigin(raw?: string | null): string | null {
   if (!raw) return null;
   let value = raw.trim().replace(/\/$/, "");
@@ -12,7 +23,8 @@ function toHttpOrigin(raw?: string | null): string | null {
   try {
     const parsed = new URL(value);
     if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return null;
-    return `${parsed.protocol}//${parsed.host}`;
+    const origin = `${parsed.protocol}//${parsed.host}`;
+    return isUsableOrigin(origin) ? origin : null;
   } catch {
     return null;
   }
