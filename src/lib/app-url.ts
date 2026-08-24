@@ -26,6 +26,7 @@ export function trustedAuthOrigins() {
   add(process.env.BETTER_AUTH_URL);
   add(process.env.NEXT_PUBLIC_APP_URL);
   add(process.env.BETTER_AUTH_TRUSTED_ORIGINS);
+  add("https://strpd-website.vercel.app");
   if (process.env.VERCEL_URL) add(`https://${process.env.VERCEL_URL}`);
   if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
     add(`https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`);
