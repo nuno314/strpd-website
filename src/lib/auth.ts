@@ -3,13 +3,15 @@ import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
 import { db } from "@/db";
 import * as schema from "@/db/schema";
+import { publicAppUrl, trustedAuthOrigins } from "@/lib/app-url";
 
 const googleId = process.env.GOOGLE_CLIENT_ID;
 const googleSecret = process.env.GOOGLE_CLIENT_SECRET;
 
 export const auth = betterAuth({
   secret: process.env.BETTER_AUTH_SECRET,
-  baseURL: process.env.BETTER_AUTH_URL || process.env.NEXT_PUBLIC_APP_URL,
+  baseURL: publicAppUrl(),
+  trustedOrigins: trustedAuthOrigins(),
   database: drizzleAdapter(db, {
     provider: "pg",
     schema: {
