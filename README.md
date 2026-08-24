@@ -17,6 +17,8 @@ npx tsx src/db/seed.ts
 npm run dev
 ```
 
+Without Docker, set `DATABASE_URL=pglite:./data/strpd` in `.env`, then run `npx drizzle-kit push` and `npx tsx src/db/seed.ts`.
+
 Open [http://localhost:3000](http://localhost:3000).
 
 Seed accounts (password `AtelierAdmin1!`):

@@ -90,7 +90,8 @@
     "submitLogin": "Vào atelier",
     "submitRegister": "Tạo tài khoản",
     "hasAccount": "Đã có tài khoản",
-    "noAccount": "Chưa có tài khoản"
+    "noAccount": "Chưa có tài khoản",
+    "genericError": "Không thực hiện được. Thử lại sau."
   },
   "Account": {
     "title": "Tài khoản",

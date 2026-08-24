@@ -10,6 +10,7 @@ export default function RegisterPage() {
   const t = useTranslations("Auth");
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
+  const [pending, setPending] = useState(false);
 
   return (
     <div className="mx-auto max-w-md px-6 py-24">
@@ -18,14 +19,22 @@ export default function RegisterPage() {
         className="mt-10 space-y-6"
         onSubmit={async (e) => {
           e.preventDefault();
+          setError(null);
+          setPending(true);
           const form = new FormData(e.currentTarget);
-          const res = await authClient.signUp.email({
-            name: String(form.get("name")),
-            email: String(form.get("email")),
-            password: String(form.get("password")),
-          });
-          if (res.error) setError(res.error.message || "Error");
-          else router.push("/");
+          try {
+            const res = await authClient.signUp.email({
+              name: String(form.get("name")),
+              email: String(form.get("email")),
+              password: String(form.get("password")),
+            });
+            if (res.error) setError(res.error.message || t("genericError"));
+            else router.push("/");
+          } catch {
+            setError(t("genericError"));
+          } finally {
+            setPending(false);
+          }
         }}
       >
         <label className="block">
@@ -41,7 +50,9 @@ export default function RegisterPage() {
           <TextInput name="password" type="password" minLength={8} required />
         </label>
         {error ? <p className="text-sm text-danger">{error}</p> : null}
-        <AtelierButton type="submit">{t("submitRegister")}</AtelierButton>
+        <AtelierButton type="submit" disabled={pending}>
+          {t("submitRegister")}
+        </AtelierButton>
       </form>
       <p className="mt-8 text-sm text-fg-muted">
         <Link href="/login" className="text-accent">

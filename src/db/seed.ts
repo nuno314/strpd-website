@@ -30,6 +30,7 @@ async function upsertUser(opts: { email: string; name: string; role: string }) {
     .returning();
   await db.insert(account).values({
     id: randomUUID(),
+    issuer: "local:credential",
     accountId: id,
     providerId: "credential",
     userId: id,
@@ -180,7 +181,9 @@ async function main() {
   console.log(`Seller ${sellerUser.email} / ${DEMO_PASSWORD}`);
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+main()
+  .catch((err) => {
+    console.error(err);
+    process.exit(1);
+  })
+  .then(() => process.exit(0));

@@ -90,7 +90,8 @@
     "submitLogin": "Enter atelier",
     "submitRegister": "Create account",
     "hasAccount": "Already have an account",
-    "noAccount": "Need an account"
+    "noAccount": "Need an account",
+    "genericError": "That did not work. Try again."
   },
   "Account": {
     "title": "Account",

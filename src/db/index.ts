@@ -1,18 +1,33 @@
-import { drizzle } from "drizzle-orm/postgres-js";
+import fs from "node:fs";
+import path from "node:path";
+import { PGlite } from "@electric-sql/pglite";
+import { drizzle as drizzlePglite } from "drizzle-orm/pglite";
+import { drizzle as drizzlePg } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 import * as schema from "./schema";
+import { parseDatabaseUrl } from "./database-url";
 
 function createDb() {
-  const url = process.env.DATABASE_URL;
-  if (!url) {
-    throw new Error("DATABASE_URL is not set");
+  const target = parseDatabaseUrl(process.env.DATABASE_URL);
+
+  if (target.kind === "pglite") {
+    const dataDir = path.resolve(process.cwd(), target.path);
+    fs.mkdirSync(path.dirname(dataDir), { recursive: true });
+    const client =
+      globalThis.__strpdPglite ?? new PGlite(dataDir, { relaxedDurability: true });
+    if (process.env.NODE_ENV !== "production") {
+      globalThis.__strpdPglite = client;
+    }
+    return drizzlePglite(client, { schema });
   }
-  const client = postgres(url, { max: 10, prepare: false });
-  return drizzle(client, { schema });
+
+  const client = postgres(target.url, { max: 10, prepare: false });
+  return drizzlePg(client, { schema });
 }
 
 declare global {
   var __strpdDb: ReturnType<typeof createDb> | undefined;
+  var __strpdPglite: PGlite | undefined;
 }
 
 export const db = globalThis.__strpdDb ?? createDb();
