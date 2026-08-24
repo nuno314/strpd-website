@@ -6,12 +6,13 @@ import { AtelierButton, FieldLabel } from "@/components/storefront/forms";
 
 export function CheckoutForm({
   addresses,
+  sandbox,
 }: {
   addresses: { id: string; label: string }[];
+  sandbox: boolean;
 }) {
   const t = useTranslations("Checkout");
   const [error, setError] = useState<string | null>(null);
-  const sandbox = process.env.NEXT_PUBLIC_PAYMENTS_SANDBOX !== "false";
 
   return (
     <form

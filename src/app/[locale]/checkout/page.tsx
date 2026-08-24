@@ -55,6 +55,7 @@ export default async function CheckoutPage() {
         </p>
       ) : (
         <CheckoutForm
+          sandbox={process.env.PAYMENT_SANDBOX !== "false"}
           addresses={addressList.map((a) => ({
             id: a.id,
             label: `${a.fullName} — ${a.line1}, ${a.city}`,

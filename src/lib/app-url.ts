@@ -21,7 +21,7 @@ function toHttpOrigin(raw?: string | null): string | null {
 export function publicAppUrl() {
   const candidates = [
     process.env.BETTER_AUTH_URL,
-    process.env.NEXT_PUBLIC_APP_URL,
+    process.env.APP_URL,
     process.env.VERCEL_PROJECT_PRODUCTION_URL,
     process.env.VERCEL_URL,
     "https://strpd-website.vercel.app",
@@ -41,7 +41,7 @@ export function trustedAuthOrigins() {
   for (const value of [
     publicAppUrl(),
     process.env.BETTER_AUTH_URL,
-    process.env.NEXT_PUBLIC_APP_URL,
+    process.env.APP_URL,
     process.env.BETTER_AUTH_TRUSTED_ORIGINS,
     "https://strpd-website.vercel.app",
     process.env.VERCEL_URL,

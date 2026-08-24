@@ -5,6 +5,7 @@ import { createCheckout } from "@/lib/checkout";
 import { createVnpayUrl, vnpayEnabled } from "@/lib/payments/vnpay";
 import { createMomoPayment, momoEnabled } from "@/lib/payments/momo";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
+import { publicAppUrl } from "@/lib/app-url";
 
 const schema = z.object({
   addressId: z.string(),
@@ -23,7 +24,7 @@ export async function POST(req: Request) {
     provider: body.provider,
   });
 
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+  const appUrl = publicAppUrl();
 
   if (body.provider === "sandbox") {
     return NextResponse.json({
