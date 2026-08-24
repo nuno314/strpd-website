@@ -1,0 +1,149 @@
+{
+  "Brand": {
+    "name": "STRPD",
+    "tagline": "Atelier thẻ bài chọn lọc"
+  },
+  "Meta": {
+    "title": "STRPD — Atelier collectibles",
+    "description": "Sàn collectibles Pokémon TCG cao cấp. Tình trạng minh bạch, giao dịch chuẩn nhà đấu giá."
+  },
+  "Nav": {
+    "catalog": "Danh mục",
+    "sell": "Atelier",
+    "search": "Tìm thẻ, set, số hiệu",
+    "account": "Tài khoản",
+    "cart": "Giỏ",
+    "login": "Đăng nhập",
+    "register": "Mở tài khoản",
+    "logout": "Đăng xuất",
+    "seller": "Atelier",
+    "admin": "Điều hành",
+    "orders": "Đơn hàng"
+  },
+  "Home": {
+    "kicker": "Collectibles · Hồ Chí Minh",
+    "headline": "Những lá bài được giữ như tác phẩm.",
+    "positioning": "STRPD là atelier cho thẻ Pokémon TCG chọn lọc — tiếng Nhật và tiếng Anh, tình trạng rõ, giao dịch yên.",
+    "cta": "Vào danh mục",
+    "newArrivals": "Mới về",
+    "featured": "Đáng chú ý",
+    "viewAll": "Xem toàn bộ"
+  },
+  "Footer": {
+    "name": "STRPD",
+    "note": "Atelier collectibles. Không dùng nhãn hiệu Pokémon trên thương hiệu."
+  },
+  "Catalog": {
+    "title": "Danh mục",
+    "filters": "Lọc",
+    "set": "Set",
+    "language": "Ngôn ngữ",
+    "condition": "Tình trạng",
+    "sort": "Sắp xếp",
+    "sortPriceAsc": "Giá tăng",
+    "sortPriceDesc": "Giá giảm",
+    "sortNew": "Mới nhất",
+    "empty": "Chưa có listing phù hợp.",
+    "allSets": "Mọi set",
+    "allLanguages": "Mọi ngôn ngữ",
+    "allConditions": "Mọi tình trạng"
+  },
+  "Card": {
+    "listings": "Bảng giá",
+    "seller": "Người bán",
+    "condition": "Tình trạng",
+    "language": "Ngôn ngữ",
+    "finish": "Finish",
+    "grade": "Grade",
+    "price": "Giá",
+    "qty": "SL",
+    "add": "Thêm vào giỏ",
+    "empty": "Chưa có listing cho lá này.",
+    "from": "Từ"
+  },
+  "Cart": {
+    "title": "Giỏ hàng",
+    "empty": "Giỏ đang trống.",
+    "checkout": "Thanh toán",
+    "remove": "Gỡ",
+    "seller": "Người bán"
+  },
+  "Checkout": {
+    "title": "Thanh toán",
+    "address": "Giao tới",
+    "method": "Phương thức",
+    "sandbox": "Thanh toán thử (sandbox)",
+    "vnpay": "VNPay",
+    "momo": "MoMo",
+    "place": "Đặt hàng",
+    "needLogin": "Đăng nhập để thanh toán.",
+    "needAddress": "Cần địa chỉ giao hàng.",
+    "success": "Thanh toán đã ghi nhận.",
+    "pending": "Đang chờ cổng thanh toán."
+  },
+  "Auth": {
+    "loginTitle": "Đăng nhập",
+    "registerTitle": "Mở tài khoản",
+    "email": "Email",
+    "password": "Mật khẩu",
+    "name": "Tên",
+    "submitLogin": "Vào atelier",
+    "submitRegister": "Tạo tài khoản",
+    "hasAccount": "Đã có tài khoản",
+    "noAccount": "Chưa có tài khoản"
+  },
+  "Account": {
+    "title": "Tài khoản",
+    "orders": "Đơn của bạn",
+    "addresses": "Địa chỉ",
+    "emptyOrders": "Chưa có đơn.",
+    "saveAddress": "Lưu địa chỉ",
+    "fullName": "Họ tên",
+    "phone": "Điện thoại",
+    "line1": "Địa chỉ",
+    "city": "Thành phố",
+    "district": "Quận / huyện",
+    "ward": "Phường / xã"
+  },
+  "Seller": {
+    "apply": "Đăng ký bán",
+    "pending": "Hồ sơ đang chờ duyệt.",
+    "listings": "Listing",
+    "newListing": "Listing mới",
+    "orders": "Đơn cần xử lý",
+    "payouts": "Payout",
+    "displayName": "Tên atelier",
+    "phone": "Số điện thoại",
+    "bank": "Ngân hàng",
+    "account": "Số tài khoản",
+    "holder": "Chủ tài khoản",
+    "submit": "Gửi hồ sơ",
+    "quantity": "Số lượng",
+    "price": "Giá (VND)",
+    "notes": "Ghi chú",
+    "save": "Lưu",
+    "delete": "Ẩn listing",
+    "ship": "Giao hàng",
+    "tracking": "Mã vận đơn",
+    "carrier": "Đơn vị vận chuyển"
+  },
+  "Admin": {
+    "title": "Điều hành",
+    "sellers": "Người bán",
+    "listings": "Listing",
+    "payouts": "Payout",
+    "approve": "Duyệt",
+    "reject": "Từ chối",
+    "hide": "Ẩn",
+    "pay": "Đã chuyển",
+    "sync": "Đồng bộ catalog"
+  },
+  "Order": {
+    "status_pending_payment": "Chờ thanh toán",
+    "status_paid": "Đã thanh toán",
+    "status_packed": "Đã đóng gói",
+    "status_shipped": "Đang giao",
+    "status_delivered": "Đã giao",
+    "status_cancelled": "Đã hủy"
+  }
+}

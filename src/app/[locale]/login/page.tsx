@@ -1,0 +1,48 @@
+"use client";
+
+import { useState } from "react";
+import { useTranslations } from "next-intl";
+import { Link, useRouter } from "@/i18n/navigation";
+import { authClient } from "@/lib/auth-client";
+import { AtelierButton, FieldLabel, TextInput } from "@/components/storefront/forms";
+
+export default function LoginPage() {
+  const t = useTranslations("Auth");
+  const router = useRouter();
+  const [error, setError] = useState<string | null>(null);
+
+  return (
+    <div className="mx-auto max-w-md px-6 py-24">
+      <h1 className="font-display text-4xl">{t("loginTitle")}</h1>
+      <form
+        className="mt-10 space-y-6"
+        onSubmit={async (e) => {
+          e.preventDefault();
+          const form = new FormData(e.currentTarget);
+          const res = await authClient.signIn.email({
+            email: String(form.get("email")),
+            password: String(form.get("password")),
+          });
+          if (res.error) setError(res.error.message || "Error");
+          else router.push("/");
+        }}
+      >
+        <label className="block">
+          <FieldLabel>{t("email")}</FieldLabel>
+          <TextInput name="email" type="email" required />
+        </label>
+        <label className="block">
+          <FieldLabel>{t("password")}</FieldLabel>
+          <TextInput name="password" type="password" required />
+        </label>
+        {error ? <p className="text-sm text-danger">{error}</p> : null}
+        <AtelierButton type="submit">{t("submitLogin")}</AtelierButton>
+      </form>
+      <p className="mt-8 text-sm text-fg-muted">
+        <Link href="/register" className="text-accent">
+          {t("noAccount")}
+        </Link>
+      </p>
+    </div>
+  );
+}

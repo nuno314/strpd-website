@@ -1,0 +1,149 @@
+{
+  "Brand": {
+    "name": "STRPD",
+    "tagline": "Selected card atelier"
+  },
+  "Meta": {
+    "title": "STRPD — Collectibles atelier",
+    "description": "A quiet marketplace for selected Pokémon TCG cards. Clear condition, auction-house cadence."
+  },
+  "Nav": {
+    "catalog": "Catalog",
+    "sell": "Atelier",
+    "search": "Search cards, sets, numbers",
+    "account": "Account",
+    "cart": "Cart",
+    "login": "Sign in",
+    "register": "Open account",
+    "logout": "Sign out",
+    "seller": "Atelier",
+    "admin": "Operations",
+    "orders": "Orders"
+  },
+  "Home": {
+    "kicker": "Collectibles · Ho Chi Minh City",
+    "headline": "Cards held as works.",
+    "positioning": "STRPD is an atelier for selected Pokémon TCG — Japanese and English, stated condition, unhurried checkout.",
+    "cta": "Enter catalog",
+    "newArrivals": "Just in",
+    "featured": "Notable",
+    "viewAll": "View all"
+  },
+  "Footer": {
+    "name": "STRPD",
+    "note": "Collectibles atelier. Pokémon marks are not used as the brand."
+  },
+  "Catalog": {
+    "title": "Catalog",
+    "filters": "Filter",
+    "set": "Set",
+    "language": "Language",
+    "condition": "Condition",
+    "sort": "Sort",
+    "sortPriceAsc": "Price ↑",
+    "sortPriceDesc": "Price ↓",
+    "sortNew": "Newest",
+    "empty": "No listings match.",
+    "allSets": "All sets",
+    "allLanguages": "All languages",
+    "allConditions": "All conditions"
+  },
+  "Card": {
+    "listings": "Book",
+    "seller": "Seller",
+    "condition": "Condition",
+    "language": "Language",
+    "finish": "Finish",
+    "grade": "Grade",
+    "price": "Price",
+    "qty": "Qty",
+    "add": "Add to cart",
+    "empty": "No listings for this card yet.",
+    "from": "From"
+  },
+  "Cart": {
+    "title": "Cart",
+    "empty": "Your cart is empty.",
+    "checkout": "Checkout",
+    "remove": "Remove",
+    "seller": "Seller"
+  },
+  "Checkout": {
+    "title": "Checkout",
+    "address": "Deliver to",
+    "method": "Method",
+    "sandbox": "Sandbox payment",
+    "vnpay": "VNPay",
+    "momo": "MoMo",
+    "place": "Place order",
+    "needLogin": "Sign in to checkout.",
+    "needAddress": "A shipping address is required.",
+    "success": "Payment recorded.",
+    "pending": "Waiting for the payment gateway."
+  },
+  "Auth": {
+    "loginTitle": "Sign in",
+    "registerTitle": "Open account",
+    "email": "Email",
+    "password": "Password",
+    "name": "Name",
+    "submitLogin": "Enter atelier",
+    "submitRegister": "Create account",
+    "hasAccount": "Already have an account",
+    "noAccount": "Need an account"
+  },
+  "Account": {
+    "title": "Account",
+    "orders": "Your orders",
+    "addresses": "Addresses",
+    "emptyOrders": "No orders yet.",
+    "saveAddress": "Save address",
+    "fullName": "Full name",
+    "phone": "Phone",
+    "line1": "Address",
+    "city": "City",
+    "district": "District",
+    "ward": "Ward"
+  },
+  "Seller": {
+    "apply": "Apply to sell",
+    "pending": "Your atelier is awaiting review.",
+    "listings": "Listings",
+    "newListing": "New listing",
+    "orders": "To fulfill",
+    "payouts": "Payouts",
+    "displayName": "Atelier name",
+    "phone": "Phone",
+    "bank": "Bank",
+    "account": "Account number",
+    "holder": "Account holder",
+    "submit": "Submit",
+    "quantity": "Quantity",
+    "price": "Price (VND)",
+    "notes": "Notes",
+    "save": "Save",
+    "delete": "Hide listing",
+    "ship": "Ship",
+    "tracking": "Tracking number",
+    "carrier": "Carrier"
+  },
+  "Admin": {
+    "title": "Operations",
+    "sellers": "Sellers",
+    "listings": "Listings",
+    "payouts": "Payouts",
+    "approve": "Approve",
+    "reject": "Reject",
+    "hide": "Hide",
+    "pay": "Mark paid",
+    "sync": "Sync catalog"
+  },
+  "Order": {
+    "status_pending_payment": "Awaiting payment",
+    "status_paid": "Paid",
+    "status_packed": "Packed",
+    "status_shipped": "Shipped",
+    "status_delivered": "Delivered",
+    "status_cancelled": "Cancelled"
+  }
+}

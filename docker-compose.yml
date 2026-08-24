@@ -1,0 +1,36 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: strpd-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: strpd
+      POSTGRES_PASSWORD: strpd
+      POSTGRES_DB: strpd
+    ports:
+      - "5432:5432"
+    volumes:
+      - strpd_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U strpd -d strpd"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: strpd-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - strpd_redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  strpd_pg:
+  strpd_redis:

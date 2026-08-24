@@ -1,0 +1,57 @@
+:root {
+  --strpd-bg: #0b0a09;
+  --strpd-bg-elevated: #141210;
+  --strpd-bg-muted: #1c1916;
+  --strpd-fg: #f3ebe0;
+  --strpd-fg-muted: #9a9186;
+  --strpd-accent: #c4a574;
+  --strpd-accent-hover: #d4b98a;
+  --strpd-line: rgba(243, 235, 224, 0.12);
+  --strpd-danger: #c45c4a;
+  --strpd-success: #8aa37a;
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration: 320ms;
+}
+
+@theme inline {
+  --color-bg: var(--strpd-bg);
+  --color-bg-elevated: var(--strpd-bg-elevated);
+  --color-bg-muted: var(--strpd-bg-muted);
+  --color-fg: var(--strpd-fg);
+  --color-fg-muted: var(--strpd-fg-muted);
+  --color-accent: var(--strpd-accent);
+  --color-accent-hover: var(--strpd-accent-hover);
+  --color-line: var(--strpd-line);
+  --color-danger: var(--strpd-danger);
+  --color-success: var(--strpd-success);
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+html {
+  background: var(--strpd-bg);
+  color: var(--strpd-fg);
+}
+
+body {
+  background: var(--strpd-bg);
+  color: var(--strpd-fg);
+  font-family: var(--font-sans);
+  letter-spacing: 0.01em;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--strpd-accent) 40%, transparent);
+  color: var(--strpd-fg);
+}
+
+input,
+textarea,
+select {
+  color: inherit;
+}
+
+a {
+  text-underline-offset: 0.22em;
+}
